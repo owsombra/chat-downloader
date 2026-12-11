@@ -22,7 +22,6 @@ requirements = [
     'colorlog',
     'websocket-client',
     'aiohttp',
-    'orjson',
     'typing_extensions',
 ]
 

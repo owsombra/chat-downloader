@@ -5,7 +5,7 @@ from threading import Event, Thread
 from time import sleep, time
 from typing import Optional
 
-import orjson
+import json
 from requests.exceptions import RequestException
 from websocket import WebSocketApp
 
@@ -114,7 +114,7 @@ class ChzzkChatDownloader(BaseChatDownloader):
             return
 
         try:
-            raw_msg = orjson.loads(message)
+            raw_msg = json.loads(message)
             cmd = raw_msg.get("cmd")
             if cmd == ChatCommands.CONNECTED:
                 log("info", f"Connected to {self.chat_channel_id}...")
@@ -188,7 +188,7 @@ class ChzzkChatDownloader(BaseChatDownloader):
 
     def send_json(self, data):
         if self.websocket:
-            self.websocket.send(orjson.dumps(data))
+            self.websocket.send(json.dumps(data, separators=(",", ":")))
 
     def _parse_chat(self, chat):
         message_time = chat.get("messageTime") or chat.get("msgTime")
@@ -218,7 +218,7 @@ class ChzzkChatDownloader(BaseChatDownloader):
             display_name = ""
             subscription = None
         else:
-            profile = orjson.loads(raw_profile)
+            profile = json.loads(raw_profile)
             if type(profile) is not dict:
                 display_name = ""
                 subscription = None
@@ -227,7 +227,7 @@ class ChzzkChatDownloader(BaseChatDownloader):
                 streaming_property = profile.get("streamingProperty") or {}  # nullable
                 subscription = streaming_property.get("subscription", None)
 
-        extras = orjson.loads(chat.get("extras") or "{}")
+        extras = json.loads(chat.get("extras") or "{}")
         emotes = extras.get("emojis")
         pay_amount = extras.get("payAmount")
 
@@ -364,7 +364,7 @@ class ChzzkChatDownloader(BaseChatDownloader):
                 connected_at = time()
                 self.websocket.run_forever(
                     ping_interval=20,
-                    ping_payload=orjson.dumps({"ver": "3", "cmd": ChatCommands.PING}),
+                    ping_payload=json.dumps({"ver": "3", "cmd": ChatCommands.PING}, separators=(",", ":")),
                 )
                 # Reset the delay if the connection has been kept long enough.
                 if time() - connected_at > self._MAX_RECONNECT_DELAY:

@@ -4,7 +4,7 @@ import asyncio
 import logging
 from typing import Any, Callable, Coroutine, Optional, cast
 
-import orjson
+import json
 from aiohttp import ClientSession, ClientWebSocketResponse, WSMessage, WSMsgType
 
 from .constants import CHAT_URL, FLAG, RETURN_CODE, ServiceCode
@@ -43,7 +43,7 @@ class AfreecaTV:
         )
 
         raw_data = await response.text()
-        data = orjson.loads(raw_data)
+        data = json.loads(raw_data)
         data = cast(BJInfoDict, data)
 
         if data["CHANNEL"]["RESULT"] != 1:
@@ -91,7 +91,7 @@ class AfreecaTV:
         )
 
         raw_data = await response.text()
-        data = orjson.loads(raw_data)
+        data = json.loads(raw_data)
 
         if "broad" not in data:
             return None

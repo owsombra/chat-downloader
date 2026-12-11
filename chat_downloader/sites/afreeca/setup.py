@@ -7,7 +7,7 @@ setup(
     author              = 'minibox',
     author_email        = 'minibox724@gmail.com',
     url                 = 'https://github.com/wakscord/afreeca',
-    install_requires    = ['aiohttp', 'orjson', 'typing_extensions'],
+    install_requires    = ['aiohttp', 'typing_extensions'],
     packages            = find_packages(exclude = []),
     keywords            = ['afreeca'],
     python_requires     = '>=3.9',
